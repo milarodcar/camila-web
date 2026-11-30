@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camila Rodriguez | Web Reviews & Automation</title>
+    <meta name="description" content="Security and quality reviews for small business websites. Plain language reports and automation help.">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* Palette */
+            --bg-body: #FAFAF9; /* Off-white/Warm Gray */
+            --bg-card: #FFFFFF;
+            --text-main: #1C1917; /* Stone 900 */
+            --text-muted: #57534E; /* Stone 600 */
+            --accent: #E76F51; /* Terracotta/Coral */
+            --accent-hover: #D65A3B;
+            --trust: #2A9D8F; /* Deep Teal */
+            --border: #E7E5E4;
+            
+            /* Typography */
+            --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            
+            /* Spacing & Layout */
+            --container-width: 1100px;
+            --radius: 16px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-body: #121212;
+                --bg-card: #1E1E1E;
+                --text-main: #F5F5F5;
+                --text-muted: #A8A8A8;
+                --border: #333333;
+                --trust: #38BDF8; /* Lighter teal for dark mode */
+            }
+        }
+
+        /* Global Reset */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1rem; }
+        h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; }
+        h2 { font-size: 2rem; font-weight: 600; margin-bottom: 2rem; }
+        h3 { font-size: 1.25rem; font-weight: 600; }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        
+        a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        ul { list-style: none; }
+
+        /* Utilities */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .text-center { text-align: center; }
+        .section-padding { padding: 5rem 0; }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover { background-color: var(--accent-hover); }
+        .btn:active { transform: scale(0.98); }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(250, 250, 249, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+        @media (prefers-color-scheme: dark) {
+            header { background-color: rgba(18, 18, 18, 0.9); }
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-weight: 700; font-size: 1.25rem; color: var(--text-main); }
+        
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--accent); }
+
+        .lang-toggle {
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.6rem;
+            border-radius: var(--radius-sm);
+        }
+        .lang-toggle:hover { border-color: var(--text-muted); }
+
+        /* Mobile Menu */
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-main); }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                padding: 1rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero p { font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem; }
+
+        /* --- CARDS (Services) --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+        /* --- EXAMPLE REPORT --- */
+        .report-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .finding {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .finding:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .badge.high { background: #FEE2E2; color: #B91C1C; } /* Red */
+        .badge.medium { background: #FEF3C7; color: #B45309; } /* Amber */
+        .badge.low { background: #D1FAE5; color: #047857; } /* Green */
+        
+        @media (prefers-color-scheme: dark) {
+            .badge.high { background: rgba(255, 230, 230, 0.1); color: #FCA5A5; }
+            .badge.medium { background: rgba(255, 240, 200, 0.1); color: #FCD34D; }
+            .badge.low { background: rgba(200, 255, 220, 0.1); color: #6EE7B7; }
+        }
+
+        .finding-detail { font-size: 0.9rem; margin-top: 0.5rem; }
+        .finding-detail strong { display: block; margin-bottom: 0.25rem; color: var(--text-main); }
+        .finding-detail span { color: var(--text-muted); }
+
+        /* --- HOW IT WORKS --- */
+        .steps {
+            counter-reset: step;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .step-item { position: relative; padding-left: 1rem; }
+        .step-item::before {
+            counter-increment: step;
+            content: counter(step);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--trust);
+            color: white;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* --- ABOUT --- */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .avatar {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            background: var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            border: 4px solid var(--bg-card);
+            box-shadow: var(--shadow);
+        }
+        @media (max-width: 600px) {
+            .about-container { flex-direction: column; text-align: center; }
+        }
+
+        /* --- FAQ --- */
+        .accordion-item {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .accordion-header[aria-expanded="true"]::after { transform: rotate(45deg); }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--text-muted);
+        }
+        .accordion-content p { padding-bottom: 1.5rem; }
+
+        /* --- CONTACT --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent;
+        }
+        .checkbox-group { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; }
+        .checkbox-group input { width: auto; margin-top: 0.3rem; }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--trust);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-links a { margin-right: 1.5rem; color: var(--text-muted); }
+        .footer-links a:hover { color: var(--accent); }
+
+    </style>
+<style>.fade-in{opacity:1 !important;transform:none !important}</style></head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Camila Rodriguez</a>
+            
+            <button class="mobile-menu-btn" aria-label="Menu" onclick="toggleMenu()">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#services" data-i18n="nav_services">Servicios</a>
+                <a href="#example" data-i18n="nav_example">Ejemplo</a>
+                <a href="#process" data-i18n="nav_process">Proceso</a>
+                <a href="#about" data-i18n="nav_about">Sobre mí</a>
+                <a href="#contact" data-i18n="nav_contact">Contacto</a>
+                <button class="lang-toggle" onclick="toggleLanguage()" id="langBtn">EN</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero container fade-in">
+            <h1 data-i18n="hero_title">¿Tu web es segura y funciona como debería?</h1>
+            <p data-i18n="hero_sub">Analizo la seguridad y calidad de tu sitio web y te explico los resultados en un lenguaje sencillo. Sin tecnicismos, sin miedo.</p>
+            <a href="#contact" class="btn" data-i18n="hero_cta">Solicita una revisión gratuita</a>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section-padding container fade-in">
+            <div class="grid-3">
+                <div class="card">
+                    <span class="card-icon">🔍</span>
+                    <h3 data-i18n="card1_title">Revisión de Seguridad y Calidad</h3>
+                    <p data-i18n="card1_desc">Reviso lo que ve cualquier visitante: conexión segura (HTTPS), formularios, partes obsoletas, velocidad y versión móvil.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">📝</span>
+                    <h3 data-i18n="card2_title">Informe Claro</h3>
+                    <p data-i18n="card2_desc">Resultados explicados en lenguaje sencillo, ordenados por importancia y con impacto directo en tu negocio.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⚙️</span>
+                    <h3 data-i18n="card3_title">Ayuda con Soluciones</h3>
+                    <p data-i18n="card3_desc">Si lo deseas, te ayudo a arreglar los problemas o a automatizar tareas repetitivas (formularios, emails, reservas).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example Report -->
+        <section id="example" class="section-padding container fade-in">
+            <h2 class="text-center" data-i18n="example_title">Informe de ejemplo: Café La Esquina (ficticio)</h2>
+            <div class="report-card">
+                <!-- Finding 1 -->
+                <div class="finding">
+                    <span class="badge high" data-i18n="badge_high">Alta</span>
+                    <h4 data-i18n="find1_title">La página de contacto no usa conexión segura</h4>
+                    <div class="finding-detail">
+                        <strong data-i18n="what_means">Qué significa:</strong>
+                        <span data-i18n="find1_mean">Los datos que envían tus clientes viajan por internet sin cifrar.</span>
+                        <br><strong data-i18n="what_do">Qué hacer:</strong>
+                        <span data-i18n="find1_do">Activar el certificado SSL (el candado) en tu hosting.</span>
+                    </div>
+                </div>
+                <!-- Finding 2 -->
+                <div class="finding">
+                    <span class="badge medium" data-i18n="badge_medium">Media</span>
+                    <h4 data-i18n="find2_title">Llegan mensajes de spam al formulario</h4>
+                    <div class="finding-detail">
+                        <strong data-i18n="what_means">Qué significa:</strong>
+                        <span data-i18n="find2_mean">Tu web está recibiendo correos basura o de publicidad no deseada.</span>
+                        <br><strong data-i18n="what_do">Qué hacer:</strong>
+                        <span data-i18n="find2_do">Instalar un sistema de protección anti-spam (como reCAPTCHA).</span>
+                    </div>
+                </div>
+                <!-- Finding 3 -->
+                <div class="finding">
+                    <span class="badge low" data-i18n="badge_low">Baja</span>
+                    <h4 data-i18n="find3_title">Las imágenes pesan mucho</h4>
+                    <div class="finding-detail">
+                        <strong data-i18n="what_means">Qué significa:</strong>
+                        <span data-i18n="find3_do">Tu web tarda más de lo necesario en cargar en móviles.</span>
+                        <br><strong data-i18n="what_do">Qué hacer:</strong>
+                        <span data-i18n="find3_do">Optimizar el tamaño de las fotos para que carguen más rápido.</span>
+                    </div>
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 1rem; font-style: italic;" data-i18n="example_disclaimer">Nota: Este es un ejemplo ficticio para ilustrar el tipo de informe.</p>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section id="process" class="section-padding container fade-in">
+            <h2 class="text-center" data-i18n="process_title">Cómo funciona</h2>
+            <div class="steps">
+                <div class="step-item">
+                    <h3 data-i18n="step1_title">Solicitas la revisión</h3>
+                    <p data-i18n="step1_desc">Me contactas y das tu consentimiento.</p>
+                </div>
+                <div class="step-item">
+                    <h3 data-i18n="step2_title">Analizo tu web</h3>
+                    <p data-i18n="step2_desc">Reviso solo las partes públicas de tu sitio.</p>
+                </div>
+                <div class="step-item">
+                    <h3 data-i18n="step3_title">Recibes el informe</h3>
+                    <p data-i18n="step3_desc">Te envío un reporte claro y fácil de entender.</p>
+                </div>
+                <div class="step-item">
+                    <h3 data-i18n="step4_title">Tú decides</h3>
+                    <p data-i18n="step4_desc">Arreglarlo tú, conmigo, o no hacer nada. Sin obligación.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section-padding container fade-in">
+            <div class="about-container">
+                <div class="avatar">CR</div>
+                <div>
+                    <h2 data-i18n="about_title">Sobre mí</h2>
+                    <p data-i18n="about_text">Creo que los pequeños negocios merecen sitios web seguros que funcionen bien, sin dolores de cabeza técnicos. Trabajo de forma honesta, clara y siempre con tu permiso. No soy una agencia de diseño ni soporte informático; soy tu aliada para entender y mejorar tu presencia digital.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="section-padding container fade-in">
+            <h2 class="text-center" data-i18n="faq_title">Preguntas frecuentes</h2>
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                        <span data-i18n="faq1_q">¿Accedes a mi web sin permiso?</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-i18n="faq1_a">No. Solo miro lo que cualquier visitante puede ver; cualquier prueba más profunda ocurre solo con tu permiso por escrito.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                        <span data-i18n="faq2_q">¿Necesito saber de tecnología?</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-i18n="faq2_a">No, el informe está escrito para personas que no son técnicas.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                        <span data-i18n="faq3_q">¿La revisión es realmente gratis?</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-i18n="faq3_a">Sí, la primera revisión básica es gratuita y sin obligación.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                        <span data-i18n="faq4_q">¿Eres un servicio de soporte informático?</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-i18n="faq4_a">No. Me enfoco en sitios web: seguridad, calidad y automatización.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                        <span data-i18n="faq5_q">¿Cuánto tiempo tarda?</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p data-i18n="faq5_a">Normalmente unos pocos días.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section-padding container fade-in">
+            <h2 class="text-center" data-i18n="contact_title">Ponte en contacto</h2>
+            <div class="contact-form">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">Nombre</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="website" data-i18n="form_website">Dirección web</label>
+                        <input type="url" id="website" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_message">Mensaje</label>
+                        <textarea id="message" rows="4"></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="privacy" required>
+                        <label for="privacy" data-i18n="form_privacy">He leído y acepto la <a href="#" style="text-decoration: underline;">política de privacidad</a></label>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;" data-i18n="form_submit">Enviar mensaje</button>
+                </form>
+                
+                <div id="successMessage" class="form-success">
+                    <h3 data-i18n="form_success_title">¡Gracias!</h3>
+                    <p data-i18n="form_success_text">He recibido tu mensaje. Te responderé pronto.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>&copy; 2026 Camila Rodriguez</div>
+            <div class="footer-links">
+                <a href="#" data-i18n="footer_legal">Aviso legal</a>
+                <a href="#" data-i18n="footer_privacy">Política de privacidad</a>
+                <a href="#" data-i18n="footer_cookies">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- TRANSLATIONS ---
+        const translations = {
+            es: {
+                nav_services: "Servicios",
+                nav_example: "Ejemplo",
+                nav_process: "Proceso",
+                nav_about: "Sobre mí",
+                nav_contact: "Contacto",
+                hero_title: "¿Tu web es segura y funciona como debería?",
+                hero_sub: "Analizo la seguridad y calidad de tu sitio web y te explico los resultados en un lenguaje sencillo. Sin tecnicismos, sin miedo.",
+                hero_cta: "Solicita una revisión gratuita",
+                card1_title: "Revisión de Seguridad y Calidad",
+                card1_desc: "Reviso lo que ve cualquier visitante: conexión segura (HTTPS), formularios, partes obsoletas, velocidad y versión móvil.",
+                card2_title: "Informe Claro",
+                card2_desc: "Resultados explicados en lenguaje sencillo, ordenados por importancia y con impacto directo en tu negocio.",
+                card3_title: "Ayuda con Soluciones",
+                card3_desc: "Si lo deseas, te ayudo a arreglar los problemas o a automatizar tareas repetitivas (formularios, emails, reservas).",
+                example_title: "Informe de ejemplo: Café La Esquina (ficticio)",
+                badge_high: "Alta",
+                badge_medium: "Media",
+                badge_low: "Baja",
+                find1_title: "La página de contacto no usa conexión segura",
+                what_means: "Qué significa:",
+                what_do: "Qué hacer:",
+                find1_mean: "Los datos que envían tus clientes viajan por internet sin cifrar.",
+                find1_do: "Activar el certificado SSL (el candado) en tu hosting.",
+                find2_title: "Llegan mensajes de spam al formulario",
+                find2_mean: "Tu web está recibiendo correos basura o de publicidad no deseada.",
+                find2_do: "Instalar un sistema de protección anti-spam (como reCAPTCHA).",
+                find3_title: "Las imágenes pesan mucho",
+                find3_mean: "Tu web tarda más de lo necesario en cargar en móviles.",
+                find3_do: "Optimizar el tamaño de las fotos para que carguen más rápido.",
+                example_disclaimer: "Nota: Este es un ejemplo ficticio para ilustrar el tipo de informe.",
+                process_title: "Cómo funciona",
+                step1_title: "Solicitas la revisión",
+                step1_desc: "Me contactas y das tu consentimiento.",
+                step2_title: "Analizo tu web",
+                step2_desc: "Reviso solo las partes públicas de tu sitio.",
+                step3_title: "Recibes el informe",
+                step3_desc: "Te envío un reporte claro y fácil de entender.",
+                step4_title: "Tú decides",
+                step4_desc: "Arreglarlo tú, conmigo, o no hacer nada. Sin obligación.",
+                about_title: "Sobre mí",
+                about_text: "Creo que los pequeños negocios merecen sitios web seguros que funcionen bien, sin dolores de cabeza técnicos. Trabajo de forma honesta, clara y siempre con tu permiso. No soy una agencia de diseño ni soporte informático; soy tu aliada para entender y mejorar tu presencia digital.",
+                faq_title: "Preguntas frecuentes",
+                faq1_q: "¿Accedes a mi web sin permiso?",
+                faq1_a: "No. Solo miro lo que cualquier visitante puede ver; cualquier prueba más profunda ocurre solo con tu permiso por escrito.",
+                faq2_q: "¿Necesito saber de tecnología?",
+                faq2_a: "No, el informe está escrito para personas que no son técnicas.",
+                faq3_q: "¿La revisión es realmente gratis?",
+                faq3_a: "Sí, la primera revisión básica es gratuita y sin obligación.",
+                faq4_q: "¿Eres un servicio de soporte informático?",
+                faq4_a: "No. Me enfoco en sitios web: seguridad, calidad y automatización.",
+                faq5_q: "¿Cuánto tiempo tarda?",
+                faq5_a: "Normalmente unos pocos días.",
+                contact_title: "Ponte en contacto",
+                form_name: "Nombre",
+                form_email: "Email",
+                form_website: "Dirección web",
+                form_message: "Mensaje",
+                form_privacy: 'He leído y acepto la <a href="#" style="text-decoration: underline;">política de privacidad</a>',
+                form_submit: "Enviar mensaje",
+                form_success_title: "¡Gracias!",
+                form_success_text: "He recibido tu mensaje. Te responderé pronto.",
+                footer_legal: "Aviso legal",
+                footer_privacy: "Política de privacidad",
+                footer_cookies: "Cookies"
+            },
+            en: {
+                nav_services: "Services",
+                nav_example: "Example",
+                nav_process: "Process",
+                nav_about: "About",
+                nav_contact: "Contact",
+                hero_title: "Is your website safe and working as it should?",
+                hero_sub: "I review the security and quality of your website and explain the results in plain language. No jargon, no fear-mongering.",
+                hero_cta: "Request a free review",
+                card1_title: "Security & Quality Review",
+                card1_desc: "I check what any visitor sees: secure connection (HTTPS), forms, outdated parts, speed, and mobile view.",
+                card2_title: "Clear Report",
+                card2_desc: "Findings explained in plain language, ordered by importance and impact on your business.",
+                card3_title: "Help with Fixes",
+                card3_desc: "If you want, I help you fix the issues or automate repetitive tasks (forms, emails, bookings).",
+                example_title: "Example report: Café La Esquina (fictional)",
+                badge_high: "High",
+                badge_medium: "Medium",
+                badge_low: "Low",
+                find1_title: "The contact page does not use a secure connection",
+                what_means: "What it means:",
+                what_do: "What can be done:",
+                find1_mean: "The data your clients send travels over the internet unencrypted.",
+                find1_do: "Activate the SSL certificate (the padlock) on your hosting.",
+                find2_title: "Spam arriving through the message form",
+                find2_mean: "Your website is receiving junk mail or unwanted ads.",
+                find2_do: "Install a protection system (like reCAPTCHA).",
+                find3_title: "Images are heavy",
+                find3_mean: "Your website takes longer than necessary to load on mobile.",
+                find3_do: "Optimize photo sizes to load faster.",
+                example_disclaimer: "Note: This is a fictional example to illustrate the report type.",
+                process_title: "How it works",
+                step1_title: "You request a review",
+                step1_desc: "You contact me and give your consent.",
+                step2_title: "I review your site",
+                step2_desc: "I check only the public parts of your site.",
+                step3_title: "You receive a report",
+                step3_desc: "I send you a clear and easy-to-understand report.",
+                step4_title: "You decide",
+                step4_desc: "Fix it yourself, with me, or do nothing. No obligation.",
+                about_title: "About me",
+                about_text: "I believe small businesses deserve safe websites that work well, without technical headaches. I work honestly, clearly, and always with your permission. I am not a design agency or IT support; I am your ally to understand and improve your digital presence.",
+                faq_title: "Frequently Asked Questions",
+                faq1_q: "Do you access my website without permission?",
+                faq1_a: "No. I only look at what any visitor can see; any deeper test happens only with your written permission.",
+                faq2_q: "Do I need to know about technology?",
+                faq2_a: "No, the report is written for people who are not technical.",
+                faq3_q: "Is the review really free?",
+                faq3_a: "Yes, the first basic review is free and without obligation.",
+                faq4_q: "Are you an IT support service?",
+                faq4_a: "No. I focus on websites: security, quality and automation.",
+                faq5_q: "How long does it take?",
+                faq5_a: "Usually a few days.",
+                contact_title: "Get in touch",
+                form_name: "Name",
+                form_email: "Email",
+                form_website: "Website address",
+                form_message: "Message",
+                form_privacy: 'I have read and accept the <a href="#" style="text-decoration: underline;">privacy policy</a>',
+                form_submit: "Send message",
+                form_success_title: "Thank you!",
+                form_success_text: "I have received your message. I will reply soon.",
+                footer_legal: "Legal notice",
+                footer_privacy: "Privacy policy",
+                footer_cookies: "Cookies"
+            }
+        };
+
+        // --- STATE ---
+        let currentLang = 'es';
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved language
+            try {
+                const savedLang = localStorage.getItem('preferredLang');
+                if (savedLang && translations[savedLang]) {
+                    setLanguage(savedLang);
+                }
+            } catch (e) {
+                console.log('Storage not available');
+            }
+
+            // Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+
+        // --- FUNCTIONS ---
+
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            setLanguage(currentLang);
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.getElementById('langBtn').textContent = lang === 'es' ? 'EN' : 'ES';
+            
+            // Save preference
+            try {
+                localStorage.setItem('preferredLang', lang);
+            } catch (e) {}
+
+            // Update text
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function toggleAccordion(button) {
+            const expanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', !expanded);
+            const content = button.nextElementSibling;
+            
+            if (!expanded) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            // TODO: connect form
+            const form = document.getElementById('contactForm');
+            const success = document.getElementById('successMessage');
+            
+            form.style.display = 'none';
+            success.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
