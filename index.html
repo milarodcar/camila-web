@@ -3,486 +3,488 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Camila Rodriguez - Portafolio</title>
-    <meta name="description" content="Portafolio profesional de Camila Rodriguez. Diseño, desarrollo y estrategia digital.">
+    <title>Camila Rodriguez - Soluciones de Automatización para PYMES</title>
+    <meta name="description" content="Ayudo a PYMES a descubrir oportunidades de automatización y eficiencia. Transformo tareas tediosas en procesos inteligentes.">
     <style>
-        /* ================= VARIABLES & RESET ================= */
         :root {
-            --bg-color: #f5f5f7; /* Apple light grey */
-            --bg-card: #ffffff;
-            --text-primary: #1d1d1f;
-            --text-secondary: #86868b;
-            --accent-color: #0071e3; /* Apple blue */
+            --bg: #fbfbfd;
+            --bg-alt: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent: #0071e3;
             --accent-hover: #0077ed;
-            --border-color: #d2d2d7;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
-            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
-            --radius-lg: 18px;
-            --radius-md: 12px;
-            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --card-bg: #ffffff;
+            --border: #d2d2d7;
+            --shadow: 0 4px 24px rgba(0,0,0,0.06);
+            --shadow-hover: 0 8px 40px rgba(0,0,0,0.10);
+            --radius: 20px;
         }
 
-        /* Dark Mode Support */
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-color: #000000;
-                --bg-card: #1c1c1e;
-                --text-primary: #f5f5f7;
+                --bg: #000000;
+                --bg-alt: #0a0a0a;
+                --text: #f5f5f7;
                 --text-secondary: #a1a1a6;
-                --accent-color: #2997ff;
+                --accent: #2997ff;
                 --accent-hover: #40a3ff;
-                --border-color: #38383a;
-                --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
-                --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
-                --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+                --card-bg: #1c1c1e;
+                --border: #38383a;
+                --shadow: 0 4px 24px rgba(0,0,0,0.3);
+                --shadow-hover: 0 8px 40px rgba(0,0,0,0.5);
             }
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: var(--font-main);
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.5;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        .container { max-width: 1024px; margin: 0 auto; padding: 0 24px; }
 
-        /* ================= LAYOUT ================= */
-        .container {
-            max-width: 980px; /* Apple standard width */
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* ================= HEADER ================= */
+        /* NAV */
         header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(var(--bg-color), 0.8);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(251, 251, 253, 0.72);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border-color);
-            transition: var(--transition);
+            border-bottom: 1px solid var(--border);
         }
-
+        @media (prefers-color-scheme: dark) {
+            header { background: rgba(0,0,0,0.72); }
+        }
         nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 44px;
-            padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 48px; padding: 0 24px; max-width: 1024px; margin: 0 auto;
         }
-
-        .logo {
-            font-size: 14px;
-            font-weight: 600;
+        .nav-logo {
+            font-size: 14px; font-weight: 600; color: var(--text); opacity: 0.85;
             letter-spacing: -0.01em;
-            color: var(--text-primary);
-            opacity: 0.8;
         }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-        }
-
+        .nav-links { display: flex; gap: 28px; }
         .nav-links a {
-            font-size: 12px;
+            font-size: 13px; color: var(--text-secondary); transition: color 0.2s;
             font-weight: 400;
-            color: var(--text-secondary);
-            transition: var(--transition);
         }
+        .nav-links a:hover { color: var(--accent); }
 
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        /* ================= HERO SECTION ================= */
+        /* HERO */
         .hero {
-            padding: 120px 0 80px;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease-out forwards;
+            padding: 160px 0 100px; text-align: center;
         }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-            margin-bottom: 16px;
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: clamp(1.1rem, 2vw, 1.3rem);
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 32px;
-            font-weight: 400;
-        }
-
-        .cta-button {
+        .hero-label {
             display: inline-block;
-            background-color: var(--accent-color);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 980px; /* Pill shape */
-            font-size: 14px;
-            font-weight: 500;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.08em; color: var(--accent); margin-bottom: 20px;
         }
-
-        .cta-button:hover {
-            background-color: var(--accent-hover);
-            transform: scale(1.02);
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 700; letter-spacing: -0.03em; line-height: 1.08;
+            margin-bottom: 24px; max-width: 800px; margin-left: auto; margin-right: auto;
         }
-
-        /* ================= SECTIONS ================= */
-        section {
-            padding: 80px 0;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        .hero p {
+            font-size: clamp(1.15rem, 2vw, 1.35rem);
+            color: var(--text-secondary); max-width: 620px;
+            margin: 0 auto 40px; font-weight: 400; line-height: 1.5;
         }
-
-        section.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent); color: #fff; padding: 14px 32px;
+            border-radius: 980px; font-size: 16px; font-weight: 500;
+            border: none; cursor: pointer; transition: all 0.2s;
+            text-decoration: none; display: inline-block;
         }
+        .btn-primary:hover { background: var(--accent-hover); transform: scale(1.03); }
+        .btn-secondary {
+            background: transparent; color: var(--accent); padding: 14px 32px;
+            border-radius: 980px; font-size: 16px; font-weight: 500;
+            border: none; cursor: pointer; transition: all 0.2s;
+            text-decoration: none; display: inline-block;
+        }
+        .btn-secondary:hover { text-decoration: underline; }
 
+        /* SECTIONS */
+        section { padding: 100px 0; }
+        .section-label {
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px;
+            text-align: center;
+        }
         .section-title {
-            font-size: 2rem;
-            font-weight: 600;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700; letter-spacing: -0.025em; text-align: center;
+            margin-bottom: 16px; line-height: 1.15;
+        }
+        .section-subtitle {
+            font-size: 1.1rem; color: var(--text-secondary); text-align: center;
+            max-width: 600px; margin: 0 auto 64px; font-weight: 400;
+        }
+
+        /* PAIN POINTS */
+        .pain-section { background: var(--bg-alt); }
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .pain-card {
+            background: var(--card-bg); border-radius: var(--radius);
+            padding: 36px 32px; border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .pain-card:hover {
+            transform: translateY(-4px); box-shadow: var(--shadow-hover);
+        }
+        .pain-icon {
+            font-size: 2rem; margin-bottom: 16px; display: block;
+        }
+        .pain-card h3 {
+            font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;
             letter-spacing: -0.01em;
-            margin-bottom: 40px;
-            text-align: center;
+        }
+        .pain-card p {
+            color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;
         }
 
-        /* ================= CARDS (About, Skills, Portfolio) ================= */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
+        /* OPPORTUNITIES */
+        .opp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .opp-item {
+            display: flex; gap: 20px; align-items: flex-start;
+        }
+        .opp-number {
+            flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+            background: var(--accent); color: #fff; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 700;
+        }
+        .opp-item h3 {
+            font-size: 1.15rem; font-weight: 600; margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        .opp-item p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; }
+
+        /* APPROACH */
+        .approach-section { background: var(--bg-alt); }
+        .approach-steps {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px; text-align: center;
+        }
+        .step { padding: 24px; }
+        .step-icon {
+            font-size: 2.5rem; margin-bottom: 16px; display: block;
+        }
+        .step h3 {
+            font-size: 1.15rem; font-weight: 600; margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+        .step p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; }
+
+        /* EXPERIENCE */
+        .exp-list { max-width: 720px; margin: 0 auto; }
+        .exp-item {
+            padding: 32px 0; border-bottom: 1px solid var(--border);
+        }
+        .exp-item:last-child { border-bottom: none; }
+        .exp-header {
+            display: flex; justify-content: space-between; align-items: baseline;
+            margin-bottom: 8px; flex-wrap: wrap; gap: 8px;
+        }
+        .exp-role { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+        .exp-company { font-size: 1.15rem; color: var(--accent); font-weight: 500; }
+        .exp-date { font-size: 0.85rem; color: var(--text-secondary); }
+        .exp-desc { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+
+        /* CTA */
+        .cta-section {
+            text-align: center; background: var(--bg-alt);
+        }
+        .cta-section .section-title { margin-bottom: 20px; }
+        .cta-section p {
+            font-size: 1.1rem; color: var(--text-secondary);
+            max-width: 550px; margin: 0 auto 36px;
         }
 
-        .card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            border: 1px solid var(--border-color);
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .card img {
-            width: 100%;
-            height: auto;
-            border-radius: var(--radius-md);
-            margin-bottom: 16px;
-            object-fit: cover;
-        }
-
-        /* ================= SKILLS TAGS ================= */
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        .skill-tag {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 980px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: var(--transition);
-        }
-
-        .skill-tag:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        /* ================= CONTACT ================= */
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            background: var(--bg-card);
-            color: var(--text-primary);
-            font-family: var(--font-main);
-            font-size: 14px;
-            transition: var(--transition);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        /* ================= FOOTER ================= */
+        /* FOOTER */
         footer {
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-            margin-top: 80px;
+            padding: 32px 0; text-align: center;
+            border-top: 1px solid var(--border);
         }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-
+        footer p { font-size: 12px; color: var(--text-secondary); }
+        .footer-links { margin-top: 12px; display: flex; justify-content: center; gap: 24px; }
         .footer-links a {
-            font-size: 12px;
-            color: var(--text-secondary);
-            transition: var(--transition);
+            font-size: 12px; color: var(--text-secondary); transition: color 0.2s;
         }
+        .footer-links a:hover { color: var(--accent); }
 
-        .footer-links a:hover {
-            color: var(--accent-color);
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
         }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
 
-        .copyright {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        /* ================= ANIMATIONS ================= */
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ================= RESPONSIVE ================= */
         @media (max-width: 768px) {
-            .hero {
-                padding: 100px 0 60px;
-            }
-
-            section {
-                padding: 60px 0;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                display: none; /* Simplified for mobile */
-            }
-
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
+            .hero { padding: 130px 0 70px; }
+            section { padding: 70px 0; }
+            .exp-header { flex-direction: column; gap: 4px; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <nav class="container">
-            <div class="logo">Camila Rodriguez</div>
+        <nav>
+            <div class="nav-logo">Camila Rodriguez</div>
             <div class="nav-links">
-                <a href="#about">Sobre mí</a>
-                <a href="#skills">Habilidades</a>
-                <a href="#portfolio">Portafolio</a>
-                <a href="#contact">Contacto</a>
+                <a href="#problemas">Problemas</a>
+                <a href="#oportunidades">Oportunidades</a>
+                <a href="#enfoque">Cómo trabajo</a>
+                <a href="#experiencia">Experiencia</a>
+                <a href="#contacto">Contacto</a>
             </div>
         </nav>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section class="hero container" id="home">
-            <h1>Diseño y Desarrollo Web<br>con Propósito</h1>
-            <p>Creo experiencias digitales modernas, funcionales y centradas en el usuario.</p>
-            <a href="#portfolio" class="cta-button">Ver mi trabajo</a>
-        </section>
 
-        <!-- About Section -->
-        <section id="about" class="container">
-            <h2 class="section-title">Sobre mí</h2>
-            <div class="card">
-                <p>Soy Camila Rodriguez, una profesional apasionada por crear soluciones digitales que impacten. Combino habilidades técnicas con una visión estética clara para entregar proyectos que no solo funcionan bien, sino que también se ven increíbles.</p>
+        <!-- HERO -->
+        <section class="hero container">
+            <span class="hero-label">Soluciones inteligentes para PYMES</span>
+            <h1>Tu negocio pierde tiempo en tareas que podrían automatizarse</h1>
+            <p>
+                Ayudo a empresas a descubrir oportunidades de automatización que nadie les ha contado.
+                Transformo lo tedioso en inteligente, para que puedas concentrarte en lo que realmente importa.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn-primary">Descubre tu potencial</a>
+                <a href="#problemas" class="btn-secondary">Ver ejemplos →</a>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="container">
-            <h2 class="section-title">Habilidades</h2>
-            <div class="skills-container">
-                <span class="skill-tag">HTML5</span>
-                <span class="skill-tag">CSS3</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">React</span>
-                <span class="skill-tag">Node.js</span>
-                <span class="skill-tag">UI/UX Design</span>
-                <span class="skill-tag">Responsive Design</span>
-                <span class="skill-tag">Figma</span>
-                <span class="skill-tag">Git</span>
-                <span class="skill-tag">Tailwind CSS</span>
-            </div>
-        </section>
-
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="container">
-            <h2 class="section-title">Portafolio</h2>
-            <div class="grid">
-                <div class="card">
-                    <img src="https://via.placeholder.com/400x250/f5f5f7/1d1d1f?text=Proyecto+1" alt="Proyecto 1">
-                    <h3>Proyecto E-commerce</h3>
-                    <p>Diseño y desarrollo completo de una tienda online con carrito de compras y pasarela de pago.</p>
-                </div>
-                <div class="card">
-                    <img src="https://via.placeholder.com/400x250/f5f5f7/1d1d1f?text=Proyecto+2" alt="Proyecto 2">
-                    <h3>App de Gestión</h3>
-                    <p>Aplicación web progresiva (PWA) para la gestión de tareas y productividad en equipo.</p>
-                </div>
-                <div class="card">
-                    <img src="https://via.placeholder.com/400x250/f5f5f7/1d1d1f?text=Proyecto+3" alt="Proyecto 3">
-                    <h3>Portfolio Personal</h3>
-                    <p>Sitio web personal con diseño minimalista y animaciones suaves para destacar proyectos.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-form">
-                <form>
-                    <div class="form-group">
-                        <label for="name">Nombre</label>
-                        <input type="text" id="name" name="name" required>
+        <!-- PROBLEMAS -->
+        <section id="problemas" class="pain-section">
+            <div class="container">
+                <p class="section-label">El problema</p>
+                <h2 class="section-title">Hay miles de herramientas que podrían<br>ahorrarte horas cada semana</h2>
+                <p class="section-subtitle">
+                    La mayoría de PYMES no las usan por desconocimiento, no por falta de necesidad.
+                </p>
+                <div class="pain-grid">
+                    <div class="pain-card fade-up">
+                        <span class="pain-icon">📋</span>
+                        <h3>Datos que se copian y pegan</h3>
+                        <p>Empleados introduciendo la misma información en múltiples sistemas manualmente, con errores incluidos.</p>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
+                    <div class="pain-card fade-up">
+                        <span class="pain-icon">🔍</span>
+                        <h3>Información perdida en chats y emails</h3>
+                        <p>Respuestas que se repiten una y otra vez porque el conocimiento no está centralizado ni es accesible.</p>
                     </div>
-                    <div class="form-group">
-                        <label for="message">Mensaje</label>
-                        <textarea id="message" name="message" required></textarea>
+                    <div class="pain-card fade-up">
+                        <span class="pain-icon">📊</span>
+                        <h3>Decisiones sin datos en tiempo real</h3>
+                        <p>Mandos intermedios que tardan días en compilar reports que podrían generarse automáticamente.</p>
                     </div>
-                    <button type="submit" class="cta-button">Enviar mensaje</button>
-                </form>
+                    <div class="pain-card fade-up">
+                        <span class="pain-icon">⏳</span>
+                        <h3>Procesos que nunca terminan</h3>
+                        <p>Flujos de aprobación, validaciones y seguimientos que cuelgan porque nadie los monitoreó.</p>
+                    </div>
+                    <div class="pain-card fade-up">
+                        <span class="pain-icon">🤷</span>
+                        <h3>"No sabemos qué herramienta usar"</h3>
+                        <p>Demasiadas opciones, planes gratuitos y soluciones self-hosted que nadie les ha explicado cómo implementar.</p>
+                    </div>
+                    <div class="pain-card fade-up">
+                        <span class="pain-icon">💸</span>
+                        <h3>Contratar consultores caros</h3>
+                        <p>Empresas que pagan fortunas por soluciones sobrecomplicadas cuando necesitan algo simple y efectivo.</p>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <!-- OPORTUNIDADES -->
+        <section id="oportunidades">
+            <div class="container">
+                <p class="section-label">Lo que yo veo</p>
+                <h2 class="section-title">No ves automatización.<br>Veo oportunidades.</h2>
+                <p class="section-subtitle">
+                    Donde otros ven "siempre se ha hecho así", yo detecto dónde la tecnología puede hacer el trabajo pesado.
+                </p>
+                <div class="opp-grid">
+                    <div class="opp-item fade-up">
+                        <div class="opp-number">1</div>
+                        <div>
+                            <h3>Scraping inteligente</h3>
+                            <p>Recopilar datos de webs, comparadores o fuentes públicas sin intervención humana, directamente a tu base de datos.</p>
+                        </div>
+                    </div>
+                    <div class="opp-item fade-up">
+                        <div class="opp-number">2</div>
+                        <div>
+                            <h3>Asistentes IA personalizados</h3>
+                            <p>Un chatbot que responde preguntas sobre tu documentación interna, manuales o bases de conocimiento, entrenado con TU información.</p>
+                        </div>
+                    </div>
+                    <div class="opp-item fade-up">
+                        <div class="opp-number">3</div>
+                        <div>
+                            <h3>Dashboards automáticos</h3>
+                            <p>Reportes que se generan solos y llegan a tu bandeja cada mañana con los KPIs que realmente importan.</p>
+                        </div>
+                    </div>
+                    <div class="opp-item fade-up">
+                        <div class="opp-number">4</div>
+                        <div>
+                            <h3>Integraciones entre tus herramientas</h3>
+                            <p>Conectar tu CRM, tu herramienta de gestión y tu contabilidad para que hablen entre sí sin papeles ni copiar datos.</p>
+                        </div>
+                    </div>
+                    <div class="opp-item fade-up">
+                        <div class="opp-number">5</div>
+                        <div>
+                            <h3>Validaciones automatizadas</h3>
+                            <p>Robots que revisan facturas, contratos o pedidos 24/7 y te alertan solo de lo que necesita atención humana.</p>
+                        </div>
+                    </div>
+                    <div class="opp-item fade-up">
+                        <div class="opp-number">6</div>
+                        <div>
+                            <h3>Infraestructura que no necesitas gestionar</h3>
+                            <p>Soluciones self-hosted y open-source que puedes ejecutar en un servidor propio, sin depender de terceros ni pagar suscripciones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENFOQUE -->
+        <section id="enfoque" class="approach-section">
+            <div class="container">
+                <p class="section-label">Mi enfoque</p>
+                <h2 class="section-title">Primero entiendo tu negocio.<br>Después, lo resuelvo.</h2>
+                <p class="section-subtitle">
+                    No empiezo con código. Empiezo preguntando.
+                </p>
+                <div class="approach-steps">
+                    <div class="step fade-up">
+                        <span class="step-icon">👂</span>
+                        <h3>1. Escuchar</h3>
+                        <p>Conozco tus procesos, identifico los cuellos de botella y las tareas que más tiempo consumen a tu equipo.</p>
+                    </div>
+                    <div class="step fade-up">
+                        <span class="step-icon">🔎</span>
+                        <h3>2. Analizar</h3>
+                        <p>Analizo qué se puede automatizar, qué herramientas existen y cuál es la solución más práctica y rentable.</p>
+                    </div>
+                    <div class="step fade-up">
+                        <span class="step-icon">⚡</span>
+                        <h3>3. Implementar</h3>
+                        <p>Desarrollo la solución a medida, siempre priorizando simplicidad, eficiencia y facilidad de mantenimiento.</p>
+                    </div>
+                    <div class="step fade-up">
+                        <span class="step-icon">📈</span>
+                        <h3>4. Optimizar</h3>
+                        <p>Monitoreo, ajusto y mejoro continuamente para asegurar que la solución sigue aportando valor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA -->
+        <section id="experiencia">
+            <div class="container">
+                <p class="section-label">Experiencia</p>
+                <h2 class="section-title">Resolviendo problemas reales<br>desde hace años</h2>
+                <div class="exp-list">
+                    <div class="exp-item fade-up">
+                        <div class="exp-header">
+                            <div>
+                                <span class="exp-role">Automation Engineer</span>
+                                <span class="exp-company"> · Inkoova</span>
+                            </div>
+                            <span class="exp-date">2025 – Presente</span>
+                        </div>
+                        <p class="exp-desc">Arquitectura y desarrollo de soluciones IA end-to-end: pipelines de datos, agentes inteligentes con RAG, APIs y interfaces accesibles para usuarios no técnicos.</p>
+                    </div>
+                    <div class="exp-item fade-up">
+                        <div class="exp-header">
+                            <div>
+                                <span class="exp-role">RPA Developer</span>
+                                <span class="exp-company"> · Arval BNP Paribas Group</span>
+                            </div>
+                            <span class="exp-date">2025 – 2025</span>
+                        </div>
+                        <p class="exp-desc">Robots no tripulados para automatización de tareas de validación con manejo robusto de errores y logging.</p>
+                    </div>
+                    <div class="exp-item fade-up">
+                        <div class="exp-header">
+                            <div>
+                                <span class="exp-role">RPA Developer</span>
+                                <span class="exp-company"> · Prodware</span>
+                            </div>
+                            <span class="exp-date">2024 – 2024</span>
+                        </div>
+                        <p class="exp-desc">Soluciones de automatización, dashboards en Power BI y optimización de procesos RPA con Python.</p>
+                    </div>
+                    <div class="exp-item fade-up">
+                        <div class="exp-header">
+                            <div>
+                                <span class="exp-role">RPA Consultant</span>
+                                <span class="exp-company"> · EY</span>
+                            </div>
+                            <span class="exp-date">2023 – 2024</span>
+                        </div>
+                        <p class="exp-desc">Dashboards centralizados con Azure DevOps y Redmine para tracking de KPIs, y personalización de flujos de trabajo.</p>
+                    </div>
+                    <div class="exp-item fade-up">
+                        <div class="exp-header">
+                            <div>
+                                <span class="exp-role">Oracle ERP Consultant</span>
+                                <span class="exp-company"> · Entrust Consultores</span>
+                            </div>
+                            <span class="exp-date">2021 – 2022</span>
+                        </div>
+                        <p class="exp-desc">Soluciones ERP, análisis funcional y automatización de tareas repetitivas con UiPath.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / CONTACTO -->
+        <section id="contacto" class="cta-section">
+            <div class="container">
+                <p class="section-label">Hablemos</p>
+                <h2 class="section-title">¿Tu equipo pierde tiempo en<br>tareas que podrían automatizarse?</h2>
+                <p>
+                    Cuéntame qué hace tu equipo día a día. Yo te digo qué se puede automatizar, qué herramientas existen
+                    y cuál es el siguiente paso más sencillo.
+                </p>
+                <a href="mailto:milarodcar@gmail.com" class="btn-primary">Escríbeme a milarodcar@gmail.com</a>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="container">
-        <div class="footer-content">
-            <div class="copyright">© 2026 Camila Rodriguez. Todos los derechos reservados.</div>
+    <footer>
+        <div class="container">
+            <p>© 2026 Camila Rodriguez. Todas las soluciones son a medida para cada negocio.</p>
             <div class="footer-links">
-                <a href="#">Privacidad</a>
-                <a href="#">Términos</a>
-                <a href="#">LinkedIn</a>
-                <a href="#">GitHub</a>
+                <a href="mailto:milarodcar@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/camila-rodr%C3%ADguez-c%C3%A1rdenas/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/milarodcar" target="_blank" rel="noopener">GitHub</a>
             </div>
         </div>
     </footer>
 
     <script>
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
+        // Intersection Observer para animaciones fade-up
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -490,11 +492,9 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
